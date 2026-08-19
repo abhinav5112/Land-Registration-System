@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Lands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Registered Lands</h1>
+
+    {% if lands %}
+
+        {% for land in lands %}
+
+        <div class="land-card">
+
+            <h2>{{ land["land_id"] }}</h2>
+
+            <p>
+                <strong>Owner:</strong>
+                {{ land["owner_name"] }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ land["location"] }}
+            </p>
+
+            <p>
+                <strong>Area:</strong>
+                {{ land["area"] }}
+            </p>
+
+            <p>
+                <strong>Type:</strong>
+                {{ land["land_type"] }}
+            </p>
+
+            <p>
+                <strong>Survey Number:</strong>
+                {{ land["survey_number"] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ land["status"] }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ land["description"] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not registered any land yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/register-land">
+        <button>Register New Land</button>
+    </a>
+
+    <a href="/dashboard">
+        <button>Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

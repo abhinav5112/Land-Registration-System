@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Land</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .verify-container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .verify-container h1 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .verify-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            border-radius: 6px;
+        }
+
+        .blockchain {
+            margin-top: 20px;
+            padding: 20px;
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            border-radius: 6px;
+        }
+
+        .verified {
+            color: #15803d;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="verify-container">
+
+    <h1>Land Verification</h1>
+
+    <p class="subtitle">
+        Verify land ownership and blockchain records
+    </p>
+
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label>Land ID</label>
+
+            <input
+                type="text"
+                name="land_id"
+                placeholder="Example: LAND-D2A793BF"
+                required
+            >
+
+        </div>
+
+        <button type="submit" class="verify-btn">
+            Verify Land
+        </button>
+
+    </form>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    {% if land and blockchain_data %}
+
+        <div class="result">
+
+            <div class="verified">
+                ✓ LAND VERIFIED
+            </div>
+
+            <hr>
+
+            <p>
+                <strong>Land ID:</strong>
+                {{ land["land_id"] }}
+            </p>
+
+            <p>
+                <strong>Owner:</strong>
+                {{ land["owner_name"] }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ land["location"] }}
+            </p>
+
+            <p>
+                <strong>Area:</strong>
+                {{ land["area"] }}
+            </p>
+
+            <p>
+                <strong>Type:</strong>
+                {{ land["land_type"] }}
+            </p>
+
+            <p>
+                <strong>Survey Number:</strong>
+                {{ land["survey_number"] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ land["status"] }}
+            </p>
+
+        </div>
+
+
+        <div class="blockchain">
+
+            <h3>⛓️ Blockchain Verification</h3>
+
+            <p>
+                <strong>Blockchain Status:</strong>
+                ✓ Verified
+            </p>
+
+            <p>
+                <strong>Blockchain Owner:</strong>
+                {{ blockchain_data["owner"] }}
+            </p>
+
+            <p>
+                <strong>Blockchain Location:</strong>
+                {{ blockchain_data["location"] }}
+            </p>
+
+            <p>
+                <strong>Transaction Type:</strong>
+                {{ blockchain_data["transaction_type"] }}
+            </p>
+
+            <p style="word-break: break-all;">
+                <strong>Transaction Hash:</strong><br>
+                {{ land["blockchain_hash"] }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

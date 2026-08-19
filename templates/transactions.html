@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Transaction History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Transaction History</h1>
+
+    <h2>Ownership Transfer Requests</h2>
+
+    {% if requests %}
+
+        {% for request in requests %}
+
+        <div class="land-card">
+
+            <p>
+                <strong>Land:</strong>
+                {{ request["land_code"] }}
+            </p>
+
+            <p>
+                <strong>Previous Owner:</strong>
+                {{ request["old_owner_name"] }}
+            </p>
+
+            <p>
+                <strong>New Owner:</strong>
+                {{ request["new_owner_name"] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ request["status"] }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ request["request_date"] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No transfer requests found.</p>
+
+    {% endif %}
+
+
+    <h2>Completed Transactions</h2>
+
+    {% if history %}
+
+        {% for transaction in history %}
+
+        <div class="land-card">
+
+            <p>
+                <strong>Land ID:</strong>
+                {{ transaction["land_code"] }}
+            </p>
+
+            <p>
+                <strong>Old Owner:</strong>
+                {{ transaction["old_owner"] }}
+            </p>
+
+            <p>
+                <strong>New Owner:</strong>
+                {{ transaction["new_owner"] }}
+            </p>
+
+            <p>
+                <strong>Transaction:</strong>
+                {{ transaction["transaction_type"] }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ transaction["transaction_date"] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No completed transactions yet.</p>
+
+    {% endif %}
+
+
+    <a href="/dashboard">
+        <button>Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

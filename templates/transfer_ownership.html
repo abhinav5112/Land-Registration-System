@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transfer Ownership</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Transfer Land Ownership</h2>
+
+    <form method="POST">
+
+        <label>Select Land</label>
+
+        <select name="land_id" required>
+
+            <option value="">Select Land</option>
+
+            {% for land in lands %}
+
+            <option value="{{ land['id'] }}">
+                {{ land['land_id'] }} - {{ land['location'] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <label>New Owner Email</label>
+
+        <input
+            type="email"
+            name="new_owner_email"
+            placeholder="Enter registered user's email"
+            required
+        >
+
+        <button type="submit">
+            Request Transfer
+        </button>
+
+    </form>
+
+    <p>
+        <a href="/dashboard">Back to Dashboard</a>
+    </p>
+
+</div>
+
+</body>
+
+</html>

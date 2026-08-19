@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Welcome, {{ session["name"] }}</p>
+
+    <hr>
+
+
+    <!-- LAND REGISTRATIONS -->
+
+    <h2>Pending Land Registrations</h2>
+
+    {% if lands %}
+
+        {% for land in lands %}
+
+        <div class="land-card">
+
+            <h2>{{ land["land_id"] }}</h2>
+
+            <p>
+                <strong>Owner:</strong>
+                {{ land["owner_name"] }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ land["location"] }}
+            </p>
+
+            <p>
+                <strong>Area:</strong>
+                {{ land["area"] }}
+            </p>
+
+            <p>
+                <strong>Type:</strong>
+                {{ land["land_type"] }}
+            </p>
+
+            <p>
+                <strong>Survey Number:</strong>
+                {{ land["survey_number"] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ land["status"] }}
+            </p>
+
+            <form
+                action="/approve-land/{{ land['id'] }}"
+                method="POST"
+                style="display:inline;"
+            >
+
+                <button type="submit">
+                    Approve
+                </button>
+
+            </form>
+
+            <form
+                action="/reject-land/{{ land['id'] }}"
+                method="POST"
+                style="display:inline;"
+            >
+
+                <button type="submit">
+                    Reject
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No pending land registrations.</p>
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- TRANSFER REQUESTS -->
+
+    <h2>Pending Ownership Transfers</h2>
+
+    {% if transfers %}
+
+        {% for transfer in transfers %}
+
+        <div class="land-card">
+
+            <h2>{{ transfer["land_code"] }}</h2>
+
+            <p>
+                <strong>Current Owner:</strong>
+                {{ transfer["old_owner_name"] }}
+            </p>
+
+            <p>
+                <strong>New Owner:</strong>
+                {{ transfer["new_owner_name"] }}
+            </p>
+
+            <p>
+                <strong>Request Date:</strong>
+                {{ transfer["request_date"] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ transfer["status"] }}
+            </p>
+
+
+            <form
+                action="/approve-transfer/{{ transfer['id'] }}"
+                method="POST"
+                style="display:inline;"
+            >
+
+                <button type="submit">
+                    Approve Transfer
+                </button>
+
+            </form>
+
+
+            <form
+                action="/reject-transfer/{{ transfer['id'] }}"
+                method="POST"
+                style="display:inline;"
+            >
+
+                <button type="submit">
+                    Reject Transfer
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No pending ownership transfers.</p>
+
+    {% endif %}
+
+
+    <br>
+
+    <a href="/logout">
+        <button>Logout</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

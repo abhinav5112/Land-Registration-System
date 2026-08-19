@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Land</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Register New Land</h2>
+
+    <form method="POST">
+
+        <label>Land Location</label>
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter land location"
+            required
+        >
+
+        <label>Land Area</label>
+
+        <input
+            type="text"
+            name="area"
+            placeholder="Example: 2000 sq.ft"
+            required
+        >
+
+        <label>Land Type</label>
+
+        <select name="land_type" required>
+
+            <option value="">Select Land Type</option>
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Agricultural">Agricultural</option>
+
+        </select>
+
+        <label>Survey / Plot Number</label>
+
+        <input
+            type="text"
+            name="survey_number"
+            placeholder="Enter survey or plot number"
+            required
+        >
+
+        <label>Description</label>
+
+        <textarea
+            name="description"
+            placeholder="Enter land description"
+            rows="4"
+        ></textarea>
+
+        <button type="submit">
+            Register Land
+        </button>
+
+    </form>
+
+    <p>
+        <a href="/dashboard">Back to Dashboard</a>
+    </p>
+
+</div>
+
+</body>
+
+</html>

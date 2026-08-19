@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome, {{ name }}!</h1>
+
+        <p>
+            You are logged in as:
+            <strong>{{ role }}</strong>
+        </p>
+
+        <hr>
+
+        <h2>Land Registration Dashboard</h2>
+
+    <div class="dashboard-buttons">
+
+    <a href="/register-land">
+        <button>Register Land</button>
+    </a>
+
+    <a href="/my-lands">
+        <button>My Lands</button>
+    </a>
+    <a href="/transfer-ownership">
+    <button>Transfer Ownership</button>
+    </a>
+    <a href="/transactions">
+        <button>Transaction History</button>
+    </a>
+<a href="/verify-land">
+    <button>Verify Land</button>
+</a>
+
+</div>
+
+        <br>
+
+        <a href="/logout">
+            <button>Logout</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>
